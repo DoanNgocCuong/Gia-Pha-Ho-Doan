@@ -33,31 +33,31 @@ import { giaPhaLog } from './print-config-v2.js';
  * different colors so overlapping curves are easily distinguishable.
  */
 const EDGE_COLOR_PALETTE = [
-    '#2563eb', // blue
+    '#1d4ed8', // blue
     '#dc2626', // red
-    '#16a34a', // green
-    '#9333ea', // purple
+    '#15803d', // green
+    '#7e22ce', // purple
     '#ea580c', // orange
-    '#0891b2', // cyan
-    '#be123c', // rose
-    '#4f46e5', // indigo
-    '#ca8a04', // amber
-    '#0d9488', // teal
-    '#7c3aed', // violet
-    '#c026d3', // fuchsia
-    '#65a30d', // lime
-    '#0284c7', // sky
-    '#e11d48', // pink
-    '#d97706', // yellow-dark
-    '#059669', // emerald
+    '#0e7490', // teal
+    '#be185d', // magenta
+    '#4d7c0f', // olive
     '#7c2d12', // brown
-    '#6d28d9', // purple-dark
-    '#0e7490', // cyan-dark
-    '#b91c1c', // red-dark
+    '#0f172a', // navy-black
+    '#a16207', // mustard
+    '#64748b', // slate
 ];
 
+/** Bo góc đường nối (px). Đoán: 6. */
+const CORNER_RADIUS = 6;
+
+/** Khoảng ngang tối thiểu (px) giữa hai nhà cùng làn. */
+const LANE_X_MARGIN = 6;
+
+/** Bước làn tối đa (px). */
+const MAX_LANE_STEP = 14;
+
 /** SVG stroke width for all edges (px). */
-const EDGE_STROKE_WIDTH = 1.4;
+const EDGE_STROKE_WIDTH = 1.6;
 
 /** Vertical offset (px) from parent bottom to the first lane (lane 0). */
 const LANE_BASE_OFFSET = 12;
@@ -101,6 +101,88 @@ function ensureArrowMarkersForColors(svg, colors) {
         marker.appendChild(arrowPath);
         defs.appendChild(marker);
     });
+}
+
+// ── Xếp làn giảm cắt chéo ────────────────────────────────────────────────────
+//
+// Hai nhà A, B cùng đời có khoảng ngang chồng nhau. Nếu làn A nằm TRÊN làn B:
+//   - thanh ngang A cắt thân dọc của cha B khi cha B nằm trong khoảng của A;
+//   - thanh ngang B cắt các đường xuống con của A nằm trong khoảng của B.
+// Tính "giá" hai cách xếp cho từng cặp, tìm thứ tự trên→dưới ít giá nhất
+// (sắp ban đầu + dời từng nhà tới chỗ tốt hơn), rồi dồn làn: nhà nào không chồng
+// nhau thì được dùng chung làn.
+function assignLanesMinCross(pids, byParent, ext, parentLane) {
+    var n = pids.length;
+    if (!n) return 0;
+    var px = [], kids = [], lo = [], hi = [];
+    pids.forEach(function (pid, i) {
+        px[i] = byParent[pid][0].p.cx;
+        kids[i] = byParent[pid].map(function (e) { return e.c.cx; });
+        lo[i] = ext[pid].lo; hi[i] = ext[pid].hi;
+    });
+    function inside(x, j) { return x > lo[j] + 0.5 && x < hi[j] - 0.5; }
+    function overlap(i, j) { return lo[i] <= hi[j] + LANE_X_MARGIN && lo[j] <= hi[i] + LANE_X_MARGIN; }
+    // w[i][j] = số chỗ cắt nếu i nằm trên j
+    var w = [], ov = [];
+    for (var i = 0; i < n; i++) { w[i] = []; ov[i] = []; }
+    for (var a = 0; a < n; a++) {
+        for (var b = a + 1; b < n; b++) {
+            var o = overlap(a, b);
+            ov[a][b] = ov[b][a] = o;
+            if (!o) { w[a][b] = w[b][a] = 0; continue; }
+            var ab = inside(px[b], a) ? 1 : 0, ba = inside(px[a], b) ? 1 : 0;
+            kids[a].forEach(function (x) { if (inside(x, b)) ab++; });
+            kids[b].forEach(function (x) { if (inside(x, a)) ba++; });
+            w[a][b] = ab; w[b][a] = ba;
+        }
+    }
+    // Thứ tự ban đầu: nhà nào "nên ở trên" nhiều hơn thì lên trước; hoà thì theo mép trái.
+    var score = [];
+    for (var s = 0; s < n; s++) {
+        var sc = 0;
+        for (var t = 0; t < n; t++) if (t !== s && ov[s][t]) sc += w[s][t] - w[t][s];
+        score[s] = sc;
+    }
+    var order = [];
+    for (var k = 0; k < n; k++) order.push(k);
+    order.sort(function (x, y) { return (score[x] - score[y]) || (lo[x] - lo[y]); });
+    // Dời từng nhà tới vị trí làm tổng giá nhỏ nhất (lặp tối đa 8 lượt).
+    for (var pass = 0; pass < 8; pass++) {
+        var improved = false;
+        for (var idx = 0; idx < n; idx++) {
+            var v = order[idx];
+            var rest = order.slice(0, idx).concat(order.slice(idx + 1));
+            // giá khi đặt v ở vị trí pos: các nhà trước pos ở trên v
+            var cost = 0;
+            for (var q = 0; q < rest.length; q++) cost += w[v][rest[q]];
+            var best = cost, bestPos = 0, cur = (idx === 0) ? cost : null;
+            for (var pos = 1; pos <= rest.length; pos++) {
+                var u = rest[pos - 1];
+                cost += w[u][v] - w[v][u];
+                if (pos === idx) cur = cost;
+                if (cost < best - 1e-9) { best = cost; bestPos = pos; }
+            }
+            if (best < cur - 1e-9) {
+                rest.splice(bestPos, 0, v);
+                order = rest;
+                improved = true;
+            }
+        }
+        if (!improved) break;
+    }
+    // Dồn làn: mỗi nhà nằm dưới mọi nhà chồng nhau đứng trước nó trong thứ tự.
+    var laneOf = [], maxLane = 0;
+    order.forEach(function (v, r) {
+        var l = 0;
+        for (var q = 0; q < r; q++) {
+            var u = order[q];
+            if (ov[u][v] && laneOf[u] + 1 > l) l = laneOf[u] + 1;
+        }
+        laneOf[v] = l;
+        parentLane[pids[v]] = l;
+        if (l > maxLane) maxLane = l;
+    });
+    return maxLane + 1;
 }
 
 // ── Core drawing ──────────────────────────────────────────────────────────────
@@ -176,10 +258,19 @@ function drawTreeEdges() {
     var parentOrder = Object.keys(byParent);
     var usedColors  = [];
     var parentColor = Object.create(null);
-    parentOrder.forEach(function (pid, idx) {
-        var col = EDGE_COLOR_PALETTE[idx % EDGE_COLOR_PALETTE.length];
-        parentColor[pid] = col;
-        if (usedColors.indexOf(col) < 0) usedColors.push(col);
+    // Màu theo thứ tự từ trái sang phải trong từng đời → hai nhà kề nhau luôn khác màu.
+    var _gen = Object.create(null);
+    parentOrder.forEach(function (pid) {
+        var key = Math.round(byParent[pid][0].p.cyBot);
+        (_gen[key] = _gen[key] || []).push(pid);
+    });
+    Object.keys(_gen).forEach(function (key) {
+        _gen[key].sort(function (a, b) { return byParent[a][0].p.cx - byParent[b][0].p.cx; });
+        _gen[key].forEach(function (pid, idx) {
+            var col = EDGE_COLOR_PALETTE[idx % EDGE_COLOR_PALETTE.length];
+            parentColor[pid] = col;
+            if (usedColors.indexOf(col) < 0) usedColors.push(col);
+        });
     });
 
     ensureArrowMarkersForColors(svg, usedColors);
@@ -200,38 +291,28 @@ function drawTreeEdges() {
         parentsByGen[key].push(pid);
     });
 
+    // Mỗi cha một "làn" ngang riêng: các nhà có khoảng ngang chồng nhau thì khác làn,
+    // làn được dàn đều trong khoảng trống giữa hai đời (không còn dồn sát 8px).
     var parentLane = Object.create(null);
+    var genLaneStep = Object.create(null);
     Object.keys(parentsByGen).forEach(function (key) {
         var pids = parentsByGen[key];
-
-        var leftExt  = [];
-        var rightExt = [];
+        var ext = Object.create(null);
+        var gap = Infinity;
         pids.forEach(function (pid) {
-            var siblings = byParent[pid];
-            var px       = siblings[0].p.cx;
-            var sum = 0;
-            for (var i = 0; i < siblings.length; i++) sum += siblings[i].c.cx;
-            var centroid = sum / siblings.length;
-            // Bus direction = where children sit relative to parent.
-            if (centroid <= px) leftExt.push(pid);
-            else                rightExt.push(pid);
+            var sib = byParent[pid], lo = sib[0].p.cx, hi = lo, top = Infinity;
+            sib.forEach(function (e) {
+                if (e.c.cx < lo) lo = e.c.cx;
+                if (e.c.cx > hi) hi = e.c.cx;
+                if (e.c.cyTop < top) top = e.c.cyTop;
+            });
+            ext[pid] = { lo: lo, hi: hi };
+            gap = Math.min(gap, top - sib[0].p.cyBot);
         });
-
-        // L-extending: leftmost parent → lane 0 (bus extends left into void).
-        leftExt.sort(function (a, b) {
-            return byParent[a][0].p.cx - byParent[b][0].p.cx;
-        });
-        leftExt.forEach(function (pid, idx) {
-            parentLane[pid] = idx % MAX_LANES;
-        });
-
-        // R-extending: RIGHTMOST parent → lane 0 (bus extends right into void).
-        rightExt.sort(function (a, b) {
-            return byParent[b][0].p.cx - byParent[a][0].p.cx;
-        });
-        rightExt.forEach(function (pid, idx) {
-            parentLane[pid] = idx % MAX_LANES;
-        });
+        // Xếp làn để giảm cắt chéo (thay cho xếp tham lam theo mép trái).
+        var n = assignLanesMinCross(pids, byParent, ext, parentLane);
+        var usable = Math.max(4, gap - LANE_BASE_OFFSET - LANE_TAIL_CLEARANCE);
+        genLaneStep[key] = Math.max(2.5, Math.min(MAX_LANE_STEP, n > 1 ? usable / (n - 1) : MAX_LANE_STEP));
     });
 
     // ── Step 3: draw orthogonal (parent → bus → child) paths ──────────────
@@ -246,47 +327,48 @@ function drawTreeEdges() {
         var color    = parentColor[parentId];
         var markerId = markerIdForEdge(color);
         var lane     = parentLane[parentId] || 0;
+        var step     = genLaneStep[Math.round(p.cyBot)] || LANE_STEP;
 
-        // Topmost child top — busY must stay above this with clearance.
         var minChildTop = siblings[0].c.cyTop;
         for (var i = 1; i < siblings.length; i++) {
             if (siblings[i].c.cyTop < minChildTop) minChildTop = siblings[i].c.cyTop;
         }
 
-        // Bus Y for this parent: parent bottom + base offset + lane offset.
-        // Clamp so the bus never crashes into the child row.
-        var busY = p.cyBot + LANE_BASE_OFFSET + lane * LANE_STEP;
+        var busY = p.cyBot + LANE_BASE_OFFSET + lane * step;
         var maxBusY = minChildTop - LANE_TAIL_CLEARANCE;
         if (busY > maxBusY) busY = maxBusY;
         if (busY < p.cyBot + 4) busY = p.cyBot + 4;
 
+        // Đường vuông góc, góc bo tròn nhẹ: cha ↓ làn riêng → ngang → ↓ con.
         siblings.forEach(function (edge) {
             var c  = edge.c;
-            var x1 = p.cx;
-            var y1 = p.cyBot;
-            var x2 = c.cx;
-            var y2 = c.cyTop;
-
-            // Đường chéo 1 đoạn từ tâm-đáy cha → tâm-đỉnh con.
-            // (busY/lane phía trên hiện không dùng trong d nhưng giữ tạm
-            //  để dễ rollback về phong cách gấp khúc nếu cần.)
-            var d = 'M ' + fmt(x1) + ' ' + fmt(y1) +
-                    ' L ' + fmt(x2) + ' ' + fmt(y2);
-
+            var dx = c.cx - p.cx;
+            var r  = Math.min(CORNER_RADIUS, Math.abs(dx) / 2, busY - p.cyBot, c.cyTop - busY);
+            var d;
+            if (Math.abs(dx) < 0.5 || r < 1) {
+                d = 'M ' + fmt(p.cx) + ' ' + fmt(p.cyBot) + ' V ' + fmt(busY) +
+                    ' H ' + fmt(c.cx) + ' V ' + fmt(c.cyTop);
+            } else {
+                var sg = dx > 0 ? 1 : -1;
+                d = 'M ' + fmt(p.cx) + ' ' + fmt(p.cyBot) + ' V ' + fmt(busY - r) +
+                    ' Q ' + fmt(p.cx) + ' ' + fmt(busY) + ' ' + fmt(p.cx + sg * r) + ' ' + fmt(busY) +
+                    ' H ' + fmt(c.cx - sg * r) +
+                    ' Q ' + fmt(c.cx) + ' ' + fmt(busY) + ' ' + fmt(c.cx) + ' ' + fmt(busY + r) +
+                    ' V ' + fmt(c.cyTop);
+            }
             var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
             path.setAttribute('d', d);
             path.setAttribute('fill', 'none');
             path.setAttribute('stroke', color);
             path.setAttribute('stroke-width', EDGE_STROKE_WIDTH);
-            path.setAttribute('stroke-linecap', 'square');
-            path.setAttribute('stroke-linejoin', 'miter');
-            path.setAttribute('marker-end', 'url(#' + markerId + ')');
+            path.setAttribute('stroke-linecap', 'butt');
+            path.setAttribute('stroke-linejoin', 'round');
             path.setAttribute('data-pid', parentId);
             path.setAttribute('data-cid', edge.childId || '');
-
             svg.appendChild(path);
         });
     });
+
 }
 
 /**

@@ -297,7 +297,7 @@ function normalizeClonedExportRegionForHtml2Canvas(regionClone) {
     if (!regionClone || !regionClone.querySelectorAll) return;
 
     const liveStage     = document.querySelector('.tree-stage');
-    const stageHeightPx = liveStage ? liveStage.getBoundingClientRect().height : 0;
+    const stageHeightPx = liveStage ? (liveStage.offsetHeight || liveStage.getBoundingClientRect().height) : 0;
 
     regionClone.querySelectorAll('.couplet-words').forEach(function (el) {
         const words = el.querySelectorAll('.couplet-word');
@@ -369,6 +369,11 @@ function captureTreeSnapshot() {
         footerClone.style.marginBottom = '0px';
     }
     const regionClone  = exportRegion.cloneNode(true);
+    // Gỡ mọi transform/margin của chế độ Overview/Zoom trên bản clone để bản chụp luôn 1:1
+    regionClone.style.transform    = '';
+    regionClone.style.marginLeft   = '';
+    regionClone.style.marginRight  = '';
+    regionClone.style.marginBottom = '';
     normalizeClonedExportRegionForHtml2Canvas(regionClone);
 
     // Expand the stage and its internal wrapper to show full tree content
@@ -444,18 +449,25 @@ function exportImage() {
     btn.disabled    = true;
     btn.textContent = '⏳ Đang xử lý…';
 
-    captureTreeSnapshot().then(function (result) {
-        result.canvas.toBlob(function (blob) {
-            if (!blob) { alert('Xuất ảnh thất bại. Vui lòng thử lại.'); return; }
-            const objectUrl = URL.createObjectURL(blob);
-            const link      = document.createElement('a');
-            link.href      = objectUrl;
-            link.download  = result.filenameBase + '.png';
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-            URL.revokeObjectURL(objectUrl);
-        }, 'image/png');
+    return captureTreeSnapshot().then(function (result) {
+        return new Promise(function (resolve, reject) {
+            result.canvas.toBlob(function (blob) {
+                if (!blob) {
+                    alert('Xuất ảnh thất bại. Vui lòng thử lại.');
+                    resolve();
+                    return;
+                }
+                const objectUrl = URL.createObjectURL(blob);
+                const link      = document.createElement('a');
+                link.href      = objectUrl;
+                link.download  = result.filenameBase + '.png';
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                URL.revokeObjectURL(objectUrl);
+                resolve();
+            }, 'image/png');
+        });
     }).catch(function (err) {
         console.error('[tree-export] exportImage', err);
         alert('Xuất ảnh thất bại. ' + (err && err.message ? err.message : 'Vui lòng thử lại.'));
@@ -473,7 +485,7 @@ function exportPdf() {
     btn.disabled    = true;
     btn.textContent = '⏳ Đang tạo PDF…';
 
-    captureTreeSnapshot().then(function (result) {
+    return captureTreeSnapshot().then(function (result) {
         if (!window.jspdf || !window.jspdf.jsPDF) throw new Error('Thiếu thư viện jsPDF.');
 
         const jsPDF     = window.jspdf.jsPDF;

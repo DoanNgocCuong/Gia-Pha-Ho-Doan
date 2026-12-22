@@ -833,7 +833,7 @@ function estimateTreeMinHeightPx(generationCount) {
     for (let d = 0; d < G; d++) {
         const sample = strat.querySelector('.node.d' + d);
         if (sample) {
-            sumRow += sample.getBoundingClientRect().height;
+            sumRow += sample.offsetHeight || sample.getBoundingClientRect().height;
         } else {
             sumRow += nhCfg;
         }
@@ -968,9 +968,11 @@ function renderGenerationLabels() {
         // Measure actual rendered Y position from DOM — this is the single source of truth
         const sampleNode = strat.querySelector('.node.d' + depth);
         if (!sampleNode) return;
+        const railEl   = leftEl.parentElement;
         const rect     = sampleNode.getBoundingClientRect();
-        const railRect = leftEl.parentElement.getBoundingClientRect();
-        const yCenter  = rect.top - railRect.top + rect.height / 2;
+        const railRect = railEl.getBoundingClientRect();
+        const scale    = (railEl.offsetHeight > 0 ? railRect.height / railEl.offsetHeight : 1) || 1;
+        const yCenter  = (rect.top - railRect.top + rect.height / 2) / scale;
 
         // Left: đời số — căn giữa cả ngang lẫn dọc trong rail
         const leftDiv = document.createElement('div');

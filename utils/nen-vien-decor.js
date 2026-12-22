@@ -289,9 +289,18 @@ function start() {
     const region = document.getElementById('giaPhaExportRegion');
     if (!region) return;
     placeNenVien(region);
-    // Cây tải xong / dàn lại → chiều cao đổi → tính lại độ dày viền.
+    // Hoãn sang rAF và quan sát phần nội dung bên trong (.tree-stage) để không tạo vòng lặp ResizeObserver
+    let pending = 0;
+    const schedule = function () {
+        if (pending) return;
+        pending = requestAnimationFrame(function () {
+            pending = 0;
+            placeNenVien(region);
+        });
+    };
     if (typeof ResizeObserver !== 'undefined') {
-        new ResizeObserver(function () { placeNenVien(region); }).observe(region);
+        const target = region.querySelector('.tree-stage') || region;
+        new ResizeObserver(schedule).observe(target);
     }
 }
 

@@ -115,12 +115,20 @@ export function placeRongPhuongDecor(strat) {
     let layer = strat.querySelector(':scope > .rong-phuong-decor');
     if (!DECOR_OPTIONS.enabled) { if (layer) layer.remove(); return; }
 
+    if (strat.offsetWidth <= 0) return;
     const sr = strat.getBoundingClientRect();
+    const scale = (sr.width / strat.offsetWidth) || 1;
     const nodes = Array.from(strat.querySelectorAll('.node'));
     if (!nodes.length) return;
     const rects = nodes.map(function (n) {
         const r = n.getBoundingClientRect();
-        return { x: r.left - sr.left, y: r.top - sr.top, w: r.width, h: r.height, el: n };
+        return {
+            x: (r.left - sr.left) / scale,
+            y: (r.top - sr.top) / scale,
+            w: r.width / scale,
+            h: r.height / scale,
+            el: n
+        };
     });
     // Ô Thủy tổ = ô đời 0 nằm cao nhất
     let root = rects.filter(function (r) { return r.el.classList.contains('d0'); })[0];

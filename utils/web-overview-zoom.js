@@ -1,14 +1,16 @@
 /**
  * @module web-overview-zoom
  * @description Chế độ Toàn cảnh (Overview / Fit-to-Screen) mặc định khi mở web,
- *   kèm thanh công cụ phóng to / thu nhỏ nổi ở góc dưới trái và dải nút xuất gọn ở góc dưới phải.
+ *   dàn đều câu đối hai bên giống bản xuất in, kéo chuột Pan chống bôi đen chữ,
+ *   và thanh điều khiển Zoom giữ tâm nhìn (+ hỗ trợ Ctrl + Lăn chuột).
  *
- * Nguyên tắc chống lệch tọa độ:
- *   1. Mở rộng khung #giaPhaExportRegion về kích thước thật (width: max-content) trước,
- *      khi CHƯA gắn transform: scale(...) → tất cả module (edges, rồng, hạc rùa, biển tiêu đề,
- *      bảng ghi chú, nhãn đời, viền hồi văn) đo và vẽ ở đúng tỉ lệ 1:1 gốc.
- *   2. Chỉ sau khi toàn bộ lớp đã vẽ ổn định mới áp transform: scale(fitScale).
- *   3. Khi xuất Ảnh PNG / PDF hoặc In, tự tạm gỡ transform để giữ nguyên 100% chất lượng bạt in.
+ * Nguyên lý thiết kế:
+ *   - CSS chỉ nhắm vào `body.web-overview-active > #giaPhaExportRegion` (con trực tiếp)
+ *     → bản clone off-screen trong `captureTreeSnapshot()` luôn 100% nguyên bản.
+ *   - KHÔNG bao giờ tháo/gắn lại `transform` trên DOM thật lúc bấm Xuất Ảnh/PDF
+ *     → không race-condition, không nhấp nháy, không kích observer thừa.
+ *   - Toàn bộ module hình học (`ghi-chu-decor`, `rong-phuong-decor`, `tree-edges-v2`,
+ *     `tree-layout-v2`) đã tự chia hệ số `scale` nên bất biến ở mọi mức zoom.
  *
  * Gỡ hẳn: xoá dòng <script type="module" src="./utils/web-overview-zoom.js"> trong index.html.
  */
@@ -18,9 +20,7 @@ const MAX_SCALE = 2.0;
 
 let isFitMode = true;
 let currentScale = 1;
-let isExporting = false;
 let isInitialized = false;
-let isRefreshing1x = false;
 
 function ensureStyle() {
     if (document.getElementById('web-overview-zoom-style')) return;
@@ -32,32 +32,44 @@ function ensureStyle() {
             overflow: auto;
             align-items: flex-start !important;
         }
-        body.web-overview-active #giaPhaExportRegion {
+        /* Chỉ áp cho #giaPhaExportRegion trực tiếp trong body → bản clone của html2canvas không bị ảnh hưởng */
+        body.web-overview-active > #giaPhaExportRegion {
             width: max-content !important;
             max-width: none !important;
             flex-wrap: nowrap !important;
             transform-origin: top left;
+            cursor: grab;
         }
-        body.web-overview-active #giaPhaExportRegion > .tree-stage {
+        body.web-overview-active.web-panning > #giaPhaExportRegion,
+        body.web-overview-active.web-panning {
+            cursor: grabbing !important;
+            user-select: none !important;
+            -webkit-user-select: none !important;
+        }
+        body.web-overview-active > #giaPhaExportRegion > .tree-stage {
             flex: 0 0 auto !important;
             width: max-content !important;
             max-width: none !important;
         }
-        body.web-overview-active .tree-wrapper {
+        body.web-overview-active > #giaPhaExportRegion .tree-wrapper {
             overflow: visible !important;
             width: max-content !important;
             min-width: max-content !important;
+            cursor: inherit !important;
         }
-        body.web-overview-active .couplet-outer {
+        body.web-overview-active > #giaPhaExportRegion .couplet-outer {
             width: auto !important;
             min-width: var(--couplet-column-min-width, 5.25rem) !important;
             max-width: var(--couplet-column-max-width, 7rem) !important;
             order: 0 !important;
+            user-select: none;
+            -webkit-user-select: none;
         }
-        body.web-overview-active .couplet-outer-right {
-            order: 0 !important;
+        body.web-overview-active > #giaPhaExportRegion .gen-label {
+            user-select: none;
+            -webkit-user-select: none;
         }
-        body.web-overview-active .footer {
+        body.web-overview-active > .footer {
             align-self: center;
             margin-top: 8px;
             font-size: 12px;
@@ -173,6 +185,32 @@ function dockExportButtons() {
     document.body.appendChild(dock);
 }
 
+/**
+ * Dàn đều khoảng cách các chữ câu đối trên Web theo đúng chiều cao 1:1 của .tree-stage,
+ * khớp đồng nhất với normalizeClonedExportRegionForHtml2Canvas trong tree-export.js.
+ */
+function syncLiveCoupletGap() {
+    const region = getRegion();
+    const stage = region && region.querySelector('.tree-stage');
+    if (!region || !stage) return;
+
+    const stageH = stage.offsetHeight;
+    if (stageH <= 0) return;
+
+    region.querySelectorAll('.couplet-words').forEach((el) => {
+        const words = el.querySelectorAll('.couplet-word');
+        if (words.length < 2) return;
+        const cs = getComputedStyle(el);
+        const fontSizePx = parseFloat(cs.fontSize) || 22;
+        const lineHPx = parseFloat(cs.lineHeight) || fontSizePx * 1.2;
+        const wordsH = words.length * lineHPx;
+        const padY = 28;
+        const raw = (stageH - wordsH - padY) / (words.length - 1);
+        const gapPx = Math.max(12, Math.min(raw, 600));
+        el.style.gap = Math.round(gapPx) + 'px';
+    });
+}
+
 function updateBarUi() {
     const pctEl = document.getElementById('webZoomPct');
     const fitBtn = document.getElementById('webZoomFitBtn');
@@ -185,25 +223,31 @@ function updateBarUi() {
     if (fullBtn) fullBtn.classList.toggle('is-active', !isFitMode && Math.abs(currentScale - 1) < 0.01);
 }
 
-function clearTransform(region) {
-    if (!region) return;
-    region.style.transform = '';
-    region.style.marginLeft = '';
-    region.style.marginRight = '';
-    region.style.marginBottom = '';
-}
-
-function applyScale(scale) {
+function applyScale(scale, anchor) {
     const region = getRegion();
-    if (!region || isExporting) return;
+    if (!region) return;
 
     const clamped = Math.max(MIN_SCALE, Math.min(MAX_SCALE, scale));
-    currentScale = clamped;
-
     const w = region.offsetWidth;
     const h = region.offsetHeight;
     if (w <= 0 || h <= 0) return;
 
+    let contentX = 0;
+    let contentY = 0;
+    let anchorClientX = 0;
+    let anchorClientY = 0;
+    let hasAnchor = false;
+
+    if (anchor && currentScale > 0) {
+        const rect = region.getBoundingClientRect();
+        anchorClientX = anchor.clientX;
+        anchorClientY = anchor.clientY;
+        contentX = (anchorClientX - rect.left) / currentScale;
+        contentY = (anchorClientY - rect.top) / currentScale;
+        hasAnchor = true;
+    }
+
+    currentScale = clamped;
     const scaledW = w * clamped;
     const scaledH = h * clamped;
     const availW = Math.max(200, window.innerWidth - 24);
@@ -218,6 +262,17 @@ function applyScale(scale) {
         region.style.marginLeft = '0px';
     }
 
+    if (hasAnchor) {
+        const nextRect = region.getBoundingClientRect();
+        const targetScreenX = nextRect.left + contentX * clamped;
+        const targetScreenY = nextRect.top + contentY * clamped;
+        window.scrollBy({
+            left: targetScreenX - anchorClientX,
+            top: targetScreenY - anchorClientY,
+            behavior: 'instant'
+        });
+    }
+
     updateBarUi();
 }
 
@@ -227,34 +282,16 @@ function computeFitScale(region) {
     if (w <= 0 || h <= 0) return 1;
 
     const availW = Math.max(240, window.innerWidth - 28);
-    // Chừa 56px phía dưới cho thanh Zoom & dải nút Export + 24px lề trên/footer
+    // Chừa 56px phía dưới cho thanh Zoom & dải nút Export + lề trên/footer
     const availH = Math.max(240, window.innerHeight - 92);
     return Math.max(MIN_SCALE, Math.min(availW / w, availH / h, 1));
 }
 
-/**
- * Mở rộng khung về kích thước thật 1:1 (không có transform), chờ tất cả module
- * vẽ lại xong đúng tọa độ, RỒI MỚI thu nhỏ bằng transform: scale().
- */
-function redrawAt1xThenFit() {
-    const region = getRegion();
-    if (!region || isExporting || isRefreshing1x) return;
-
-    isRefreshing1x = true;
-    isFitMode = true;
-    document.body.classList.add('web-overview-active');
-    clearTransform(region);
-
-    requestAnimationFrame(() => {
-        // Kích các listener resize (edges, rồng, hạc rùa, viền, ghi chú) ở đúng tỉ lệ 1:1
-        window.dispatchEvent(new Event('resize'));
-        setTimeout(() => {
-            isRefreshing1x = false;
-            if (!isExporting && isFitMode) {
-                applyScale(computeFitScale(region));
-            }
-        }, 700);
-    });
+function getViewportCenterAnchor() {
+    return {
+        clientX: window.innerWidth / 2,
+        clientY: (window.innerHeight - 56) / 2
+    };
 }
 
 function createZoomBar() {
@@ -278,6 +315,7 @@ function createZoomBar() {
         if (!region) return;
         isFitMode = true;
         document.body.classList.add('web-overview-active');
+        syncLiveCoupletGap();
         applyScale(computeFitScale(region));
         window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
     });
@@ -285,58 +323,80 @@ function createZoomBar() {
     document.getElementById('webZoomOutBtn').addEventListener('click', () => {
         isFitMode = false;
         document.body.classList.add('web-overview-active');
-        applyScale(currentScale * 0.75);
+        applyScale(currentScale * 0.75, getViewportCenterAnchor());
     });
 
     document.getElementById('webZoomInBtn').addEventListener('click', () => {
         isFitMode = false;
         document.body.classList.add('web-overview-active');
-        applyScale(currentScale * 1.35);
+        applyScale(currentScale * 1.35, getViewportCenterAnchor());
     });
 
     document.getElementById('webZoom100Btn').addEventListener('click', () => {
         isFitMode = false;
         document.body.classList.add('web-overview-active');
-        applyScale(1);
+        applyScale(1, getViewportCenterAnchor());
     });
 }
 
-function wrapExportFn(name) {
-    const original = window[name];
-    if (typeof original !== 'function' || original.__webOverviewWrapped) return;
+function initWindowPanAndWheelZoom() {
+    const region = getRegion();
+    if (!region || region.__webPanInit) return;
+    region.__webPanInit = true;
 
-    const wrapped = async function (...args) {
-        const region = getRegion();
-        const prevActive = document.body.classList.contains('web-overview-active');
-        const prevFit = isFitMode;
-        const prevScale = currentScale;
+    let isPanning = false;
+    let startX = 0;
+    let startY = 0;
+    let startScrollX = 0;
+    let startScrollY = 0;
 
-        isExporting = true;
-        document.body.classList.remove('web-overview-active');
-        clearTransform(region);
+    region.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        isPanning = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        startScrollX = window.scrollX;
+        startScrollY = window.scrollY;
+        document.body.classList.add('web-panning');
+        e.preventDefault();
+    });
 
-        try {
-            return await original.apply(this, args);
-        } finally {
-            isExporting = false;
-            if (prevActive) {
-                document.body.classList.add('web-overview-active');
-                isFitMode = prevFit;
-                if (prevFit) {
-                    applyScale(computeFitScale(region));
-                } else {
-                    applyScale(prevScale);
-                }
-            }
-        }
+    window.addEventListener('mousemove', (e) => {
+        if (!isPanning) return;
+        e.preventDefault();
+        window.scrollTo({
+            left: startScrollX - (e.clientX - startX),
+            top: startScrollY - (e.clientY - startY),
+            behavior: 'instant'
+        });
+    });
+
+    const endPan = () => {
+        if (!isPanning) return;
+        isPanning = false;
+        document.body.classList.remove('web-panning');
     };
-    wrapped.__webOverviewWrapped = true;
-    window[name] = wrapped;
+    window.addEventListener('mouseup', endPan);
+    window.addEventListener('mouseleave', endPan);
+
+    // Ctrl + Lăn chuột (hoặc pinch trackpad) → zoom mượt ngay tại vị trí con trỏ
+    window.addEventListener('wheel', (e) => {
+        if (!e.ctrlKey && !e.metaKey) return;
+        if (!document.body.classList.contains('web-overview-active')) return;
+        e.preventDefault();
+        isFitMode = false;
+        const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+        applyScale(currentScale * factor, { clientX: e.clientX, clientY: e.clientY });
+    }, { passive: false });
 }
 
-function hookExports() {
-    wrapExportFn('exportImage');
-    wrapExportFn('exportPdf');
+function fitWhenReady() {
+    const region = getRegion();
+    if (!region) return;
+    syncLiveCoupletGap();
+    if (isFitMode) {
+        applyScale(computeFitScale(region));
+    }
 }
 
 function waitForTreeAndInit() {
@@ -345,27 +405,41 @@ function waitForTreeAndInit() {
     createZoomBar();
     dockExportButtons();
 
-    // Bật width: max-content NGAY TỪ ĐẦU (chưa transform) để mọi module layout/decor
-    // tính đúng ngay lần render đầu tiên ở tỉ lệ 1:1.
+    // Bật width: max-content ngay từ đầu để .tree-wrapper không bao giờ bị co về 0px
     document.body.classList.add('web-overview-active');
+    initWindowPanAndWheelZoom();
 
     const treeRoot = document.getElementById('treeRoot');
     if (!treeRoot) return;
 
     let started = false;
+    let rafPending = 0;
+    const scheduleSync = () => {
+        if (rafPending) return;
+        rafPending = requestAnimationFrame(() => {
+            rafPending = 0;
+            fitWhenReady();
+        });
+    };
+
     const startOverview = () => {
         if (started) return;
         started = true;
         isInitialized = true;
         dockExportButtons();
-        hookExports();
 
-        // Đợi các module decor (banner, rồng, hạc rùa, viền, ghi chú) vẽ xong ở 1:1 rồi mới scale
-        setTimeout(() => {
-            if (!isExporting && isFitMode) {
-                redrawAt1xThenFit();
-            }
-        }, 900);
+        // Đồng bộ câu đối & áp Fit Overview ngay sau frame layout hoàn tất
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                fitWhenReady();
+            });
+        });
+
+        // Theo dõi khi chiều cao nội dung cây (.tree-stage) ổn định lại sau khi banner/decor render
+        const stage = document.querySelector('.tree-stage');
+        if (stage && typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(scheduleSync).observe(stage);
+        }
     };
 
     if (treeRoot.querySelector('.node') && treeRoot.querySelector('svg.tree-edges')) {
@@ -380,20 +454,15 @@ function waitForTreeAndInit() {
         }
     });
     observer.observe(treeRoot, { childList: true, subtree: true });
-
-    setTimeout(() => {
-        observer.disconnect();
-        startOverview();
-    }, 3500);
 }
 
 let resizeTimer = null;
 window.addEventListener('resize', () => {
-    if (!isInitialized || isExporting || isRefreshing1x || !isFitMode) return;
+    if (!isInitialized || !isFitMode) return;
     if (resizeTimer) clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
         const region = getRegion();
-        if (region && isFitMode && !isExporting && !isRefreshing1x) {
+        if (region && isFitMode) {
             applyScale(computeFitScale(region));
         }
     }, 150);

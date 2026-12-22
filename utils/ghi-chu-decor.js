@@ -138,12 +138,16 @@ function boxCss(fs, bottom) {
         'border:' + bw + 'px solid ' + c.frame + ';border-radius:' + Math.round(fs * 0.18) + 'px;';
 }
 
-/** Đáy ô thấp nhất của cây (toạ độ màn hình), -Infinity nếu chưa có ô. */
-function lastRowBottom(tree) {
+/** Đáy ô thấp nhất của cây trong hệ tọa độ nội bộ 1:1 của .tree, -Infinity nếu chưa có ô. */
+function lastRowBottom(tree, trTop, scale) {
     let maxB = -Infinity;
+    const s = scale || 1;
     tree.querySelectorAll('.node').forEach(function (n) {
         const r = n.getBoundingClientRect();
-        if (r.height > 0 && r.bottom > maxB) maxB = r.bottom;
+        if (r.height > 0) {
+            const b = (r.bottom - trTop) / s;
+            if (b > maxB) maxB = b;
+        }
     });
     return maxB;
 }
@@ -152,6 +156,7 @@ let lastKey = '';
 /**
  * Đặt ô vào trong .tree (cuộn theo cây khi xem, đúng chỗ khi xuất), căn giữa theo bề rộng cây,
  * nằm gọn giữa hàng đời cuối và mép trên dải sen; chữ tự thu nếu không đủ chỗ.
+ * Bất biến với mọi mức transform: scale(...) trên #giaPhaExportRegion.
  */
 export function placeGhiChu() {
     const region = document.getElementById('giaPhaExportRegion');
@@ -159,9 +164,15 @@ export function placeGhiChu() {
     let box = document.getElementById(ID);
     const o = GHI_CHU_OPTIONS;
     if (!region || !tree || !o.enabled) { if (box && !o.enabled) box.remove(); return; }
+    if (region.offsetWidth <= 0 || tree.offsetWidth <= 0) return;
+
     const cols = o.columns || (legendItems && legendItems.length ? [legendItems] : null);
-    const nodeB = lastRowBottom(tree);
-    if (!cols || nodeB === -Infinity) return;
+    const regRect = region.getBoundingClientRect();
+    const tr = tree.getBoundingClientRect();
+    const scale = (regRect.width / region.offsetWidth) || 1;
+    const nodeBottomInTree = lastRowBottom(tree, tr.top, scale);
+    if (!cols || nodeBottomInTree === -Infinity) return;
+
     const T = parseFloat(region.dataset.nvT || '0') || 120;
     const nv = window.NEN_VIEN_OPTIONS;
     const lotusH = nv && nv.lotus ? T * nv.lotusHeightRatio : 0;
@@ -174,13 +185,13 @@ export function placeGhiChu() {
         tree.appendChild(box);
     }
 
-    const tr = tree.getBoundingClientRect();
-    const lotusTop = region.getBoundingClientRect().bottom - T - lotusH;
-    const yTop = nodeB + T * o.clearRatio;                 // mép trên được phép
-    const yBot = lotusTop - T * o.gapRatio;                // mép dưới được phép
+    const regionBottomInTree = (regRect.bottom - tr.top) / scale;
+    const lotusTopInTree = regionBottomInTree - T - lotusH;
+    const yTop = nodeBottomInTree + T * o.clearRatio;      // mép trên được phép (hệ 1:1)
+    const yBot = lotusTopInTree - T * o.gapRatio;          // mép dưới được phép (hệ 1:1)
     const avail = yBot - yTop;
     const W = Math.max(tree.scrollWidth, tree.offsetWidth);
-    const key = [T, Math.round(avail), Math.round(W), Math.round(yTop - tr.top), JSON.stringify(cols)].join('#');
+    const key = [T, Math.round(avail), Math.round(W), Math.round(yTop), JSON.stringify(cols)].join('#');
     if (key === lastKey && box.firstChild) return;
     lastKey = key;
 
@@ -194,7 +205,7 @@ export function placeGhiChu() {
         render(box, cols, fs);
         box.style.cssText = boxCss(fs, 0);
     }
-    const top = yTop - tr.top + Math.max(0, avail - box.offsetHeight) / 2;   // căn giữa khoảng trống
+    const top = yTop + Math.max(0, avail - box.offsetHeight) / 2;   // căn giữa khoảng trống (hệ 1:1)
     box.style.bottom = '';
     box.style.top = Math.round(top) + 'px';
     box.style.left = Math.round(W / 2) + 'px';
@@ -220,7 +231,10 @@ function start() {
                 if (r.attributeName === 'data-nv-t' || (r.type === 'childList' && !t.closest('#' + ID) && !document.getElementById(ID)) || (t.matches && (t.matches('svg.tree-edges') || t.closest('svg.tree-edges')))) { schedule(); return; }
             }
         }).observe(region, { attributes: true, attributeFilter: ['data-nv-t', 'width', 'height'], childList: true, subtree: true });
-        if (typeof ResizeObserver !== 'undefined') new ResizeObserver(schedule).observe(region);
+        if (typeof ResizeObserver !== 'undefined') {
+            const observeTarget = region.querySelector('.tree') || region.querySelector('.tree-stage') || region;
+            new ResizeObserver(schedule).observe(observeTarget);
+        }
         setTimeout(schedule, 1500);
     });
 }

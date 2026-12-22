@@ -188,14 +188,15 @@ function assignLanesMinCross(pids, byParent, ext, parentLane) {
 
 // ── Core drawing ──────────────────────────────────────────────────────────────
 
-function nodeMetrics(el, stratRect) {
+function nodeMetrics(el, stratRect, scale) {
     var r = el.getBoundingClientRect();
+    var s = scale || 1;
     return {
-        cx:    r.left - stratRect.left + r.width / 2,
-        cyTop: r.top  - stratRect.top,
-        cyBot: r.top  - stratRect.top + r.height,
-        width:  r.width,
-        height: r.height
+        cx:    (r.left - stratRect.left + r.width / 2) / s,
+        cyTop: (r.top  - stratRect.top) / s,
+        cyBot: (r.top  - stratRect.top + r.height) / s,
+        width:  r.width / s,
+        height: r.height / s
     };
 }
 
@@ -227,6 +228,7 @@ function drawTreeEdges() {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
 
     var stratRect = strat.getBoundingClientRect();
+    var scale = (strat.offsetWidth > 0 ? stratRect.width / strat.offsetWidth : 1) || 1;
 
     // ── Step 1: collect all edges with node metrics ────────────────────────
     var allEdges  = [];
@@ -235,11 +237,11 @@ function drawTreeEdges() {
     treeState.stratifiedGraphModel.edges.forEach(function (edge) {
         if (!nodeCache[edge.parentId]) {
             var pEl = strat.querySelector('[data-node-id="' + edge.parentId + '"]');
-            if (pEl) nodeCache[edge.parentId] = nodeMetrics(pEl, stratRect);
+            if (pEl) nodeCache[edge.parentId] = nodeMetrics(pEl, stratRect, scale);
         }
         if (!nodeCache[edge.childId]) {
             var cEl = strat.querySelector('[data-node-id="' + edge.childId + '"]');
-            if (cEl) nodeCache[edge.childId] = nodeMetrics(cEl, stratRect);
+            if (cEl) nodeCache[edge.childId] = nodeMetrics(cEl, stratRect, scale);
         }
 
         var p = nodeCache[edge.parentId];

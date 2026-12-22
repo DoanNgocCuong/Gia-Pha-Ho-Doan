@@ -6,22 +6,22 @@
     "Ghi chú: NS: Năm sinh, NM: Năm mất; màu xanh: cụ ông, màu hồng: cụ bà"
   ],
   "root": {
-    "name": "CỤ ÔNG ĐOÀN ĐỨC LIỄU HIỆU VIẾT HÙNG LỰC NM 20/10 - CỤ BÀ NGUYỄN THỊ HÀNG NHẤT HIỆU TỪ CẦN) NM 4/7 PHẦN MỘ CỤ ÔNG ĐƯỢC AN TÁNG TẠI CÁNH ĐỒNG XÓM ĐÔNG, MỘ CỤ BÀ ĐƯỢC AN TÁNG TẠI CÁNH ĐỒNG RÓT LÀN MAN XÓM CHÙA (ĐỀU Ở LÀNG KHÊ KIỀU).",
+    "name": "CỤ ÔNG ĐOÀN ĐỨC LIỄU HIỆU VIẾT HÙNG LỰC NM 20/10 PHẦN MỘ ĐƯỢC AN TÁNG TẠI CÁNH ĐỒNG XÓM ĐÔNG, KHÊ KIỀU - CỤ BÀ NGUYỄN THỊ HÀNG NHẤT HIỆU TỪ CẦN NM 4/7, PHẦN MỘ ĐƯỢC AN TÁNG TẠI CÁNH ĐỒNG RÓT, LÀN MAN XÓM CHÙA, KHÊ KIỀU",
     "gender": "male",
     "depth": 0,
     "children": [
       {
-        "name": "CỤ ÔNG ĐOÀN NĂNG RŨNG HIỆU VIẾT HIỀN HÒA NM 16/10 – CỤ BÀ NGUYỄN THỊ HÀNG NHẤT HIỆU TỪ TÂM NM 25/10 PHẦN MỘ CỤ ÔNG ĐƯỢC AN TÁNG TẠI CÁNH ĐỒNG NHỘI, LÀNG THỌ LỘC; MỘ CỤ BÀ ĐƯỢC AN TÁNG TẠI GỒ LÀNG GIAI (NAY ĐANG BỊ THẤT LẠC)",
+        "name": "CỤ ÔNG ĐOÀN NĂNG RŨNG HIỆU VIẾT HIỀN HÒA NM 16/10, PHẦN MỘ ĐƯỢC AN TÁNG TẠI CÁNH ĐỒNG NHỘI, THỌ LỘC – CỤ BÀ NGUYỄN THỊ HÀNG NHẤT HIỆU TỪ TÂM NM 25/10; PHẦN MỘ ĐƯỢC AN TÁNG TẠI GỒ LÀNG GIAI (NAY ĐANG BỊ THẤT LẠC)",
         "gender": "male",
         "depth": 1,
         "children": [
           {
-            "name": "I. CỤ ÔNG ĐOÀN VĂN HÁN NM 6/5 - BÀ1 PHẠM THỊ ĐỨC NM 19/8, BÀ2 TRẦN THỊ RUYÊN NM 17/7, BÀ3 NGUYỄN THỊ LÝ NM 11/9 PHẦN MỘ AN TÁNG TẠI NGHĨA TRANG NỘI CHÙA CỤ ÔNG ĐƯỢC TÁNG TẠI MỎ PHƯỢNG, CÁNH ĐỒNG NỘI CHÙA, XÓM 12, LÀNG THỌ LÔC",
+            "name": "I. CỤ ÔNG ĐOÀN VĂN HÁN NM 6/5 PHẦN MỘ ĐƯỢC TÁNG TẠI MỎ PHƯỢNG, CÁNH ĐỒNG NỘI CHÙA, XÓM 12, THỌ LỘC - CỤ BÀ1 PHẠM THỊ ĐỨC NM 19/8, CỤ BÀ2 TRẦN THỊ RUYÊN NM 17/7, CỤ BÀ3 NGUYỄN THỊ LÝ NM 11/9 PHẦN MỘ AN TÁNG TẠI NGHĨA TRANG NỘI CHÙA, THỌ LỘC",
             "gender": "male",
             "depth": 2,
             "children": [
               {
-                "name": "BÀ ĐOÀN THỊ TỌA CB1 (LẤY ÔNG TUYỂN)",
+                "name": "BÀ ĐOÀN THỊ TỌA CB1 VÀ BÀ ĐOÀN THỊ HẰNG CB2 LẤY ÔNG NGUYỄN VĂN TIỂN Ở RỂ (VỌNG HỌ ĐOÀN)",
                 "gender": "female",
                 "depth": 3,
                 "children": [
@@ -31,12 +31,12 @@
                     "depth": 4,
                     "children": [
                       {
-                        "name": "ÔNG NGUYỄN VĂN TRƯỜNG - BÀ TƯỜNG",
+                        "name": "ÔNG NGUYỄN VĂN TRƯỜNG - BÀ ĐÀO THỊ LƠN",
                         "gender": "male",
                         "depth": 5,
                         "children": [
                           {
-                            "name": "BÀ NGUYỄN THỊ PHƯƠNG",
+                            "name": "BÀ NGUYỄN THỊ PHƯƠNG LẤY CHỒNG Ở HÒA BÌNH",
                             "gender": "female",
                             "depth": 6,
                             "children": []
@@ -54,34 +54,46 @@
                             "children": []
                           },
                           {
-                            "name": "ÔNG NGUYỄN VĂN LÁNG (VỌNG HỌ ĐOÀN) - BÀ LÁNG",
+                            "name": "NGUYỄN THỊ NGÂN",
+                            "gender": "female",
+                            "depth": 6,
+                            "children": []
+                          },
+                          {
+                            "name": "NGUYỄN THỊ NGẦN",
+                            "gender": "female",
+                            "depth": 6,
+                            "children": []
+                          },
+                          {
+                            "name": "ÔNG NGUYỄN VĂN LÁNG NM 17.12.1992 - PHẠM THỊ MUỘN NM 7.9.2017",
                             "gender": "male",
                             "depth": 6,
                             "children": [
                               {
-                                "name": "BÀ NGUYỄN THỊ LẾNH",
+                                "name": "BÀ NGUYỄN THỊ LẾNH SN 1960",
                                 "gender": "female",
                                 "depth": 7,
                                 "children": []
                               },
                               {
-                                "name": "ÔNG NGUYỄN VĂN THÂM - BÀ1 BÉ, BÀ2 THÚY",
+                                "name": "ÔNG NGUYỄN VĂN LÂM NS 1962- BÀ1 TRẦN THỊ BÉ NM 23.7.2011, BÀ2 THÚY",
                                 "gender": "male",
                                 "depth": 7,
                                 "children": [
                                   {
-                                    "name": "ÔNG NGUYỄN VĂN TUẤN CB1 - BÀ THÚY",
+                                    "name": "ÔNG NGUYỄN VĂN TUẤN CB1 NS 1991 - BÀ HOÀNG THỊ THUY",
                                     "gender": "male",
                                     "depth": 8,
                                     "children": [
                                       {
-                                        "name": "ÔNG NGUYỄN VĂN MINH",
+                                        "name": "ÔNG NGUYỄN HẢI MINH",
                                         "gender": "male",
                                         "depth": 9,
                                         "children": []
                                       },
                                       {
-                                        "name": "BÀ NGUYỄN THỊ PHƯƠNG ANH",
+                                        "name": "BÀ NGUYỄN PHƯƠNG ANH",
                                         "gender": "female",
                                         "depth": 9,
                                         "children": []
@@ -89,32 +101,44 @@
                                     ]
                                   },
                                   {
-                                    "name": "BÀ NGUYỄN THỊ THÚY LẤY CHỒNG Ở TÂN LẬP",
+                                    "name": "BÀ NGUYỄN THỊ THÚY SN 1989 CB1 LẤY ÔNG TRẦN THIỆN MẠNH Ở TÂN LẬP",
                                     "gender": "female",
+                                    "depth": 8,
+                                    "children": []
+                                  },
+                                  {
+                                    "name": "ÔNG NGUYỄN ANH TÚ CB2",
+                                    "gender": "male",
+                                    "depth": 8,
+                                    "children": []
+                                  },
+                                  {
+                                    "name": "ÔNG NGUYỄN KHÁNH TOÀN CB2",
+                                    "gender": "male",
                                     "depth": 8,
                                     "children": []
                                   }
                                 ]
                               },
                               {
-                                "name": "ÔNG NGUYỄN VĂN SẢN - BÀ YẾN",
+                                "name": "ÔNG NGUYỄN VĂN SẢN NS 1964 - BÀ PHẠM THỊ YẾN NS 1972",
                                 "gender": "male",
                                 "depth": 7,
                                 "children": [
                                   {
-                                    "name": "BÀ NGUYỄN THỊ HUỆ LẤY CHỒNG Ở KIẾN XƯƠNG",
+                                    "name": "BÀ NGUYỄN THỊ HUỆ SN 1991 LẤY ÔNG BÙI QUAN HUY Ở KIẾN XƯƠNG",
                                     "gender": "female",
                                     "depth": 8,
                                     "children": []
                                   },
                                   {
-                                    "name": "BÀ NGUYỄN THỊ HƯƠNG LẤY CHỒNG Ở KIẾN XƯƠNG",
+                                    "name": "BÀ NGUYỄN THỊ HƯƠNG SN 1994 LẤY ÔNG VŨ THANH LONG Ở THÁI THỤY",
                                     "gender": "female",
                                     "depth": 8,
                                     "children": []
                                   },
                                   {
-                                    "name": "BÀ NGUYỄN THỊ LINH",
+                                    "name": "BÀ NGUYỄN THỊ LINH SN 1997",
                                     "gender": "female",
                                     "depth": 8,
                                     "children": []
@@ -122,13 +146,13 @@
                                 ]
                               },
                               {
-                                "name": "BÀ NGUYỄN THỊ XOAN",
+                                "name": "BÀ NGUYỄN THỊ XOAN SN 1966",
                                 "gender": "female",
                                 "depth": 7,
                                 "children": []
                               },
                               {
-                                "name": "BÀ NGUYỄN THỊ HỢI LẤY ÔNG NGUYỄN ĐỨC THUẬT CÙNG LÀNG",
+                                "name": "BÀ NGUYỄN THỊ HỢI SN 1970 LẤY ÔNG NGUYỄN ĐỨC THUẬT CÙNG LÀNG",
                                 "gender": "female",
                                 "depth": 7,
                                 "children": []
@@ -136,7 +160,7 @@
                             ]
                           },
                           {
-                            "name": "BÀ NGUYỄN THỊ LIÊN LẤY ÔNG THỌ (Ở RỂ)",
+                            "name": "BÀ NGUYỄN THỊ LIÊN LẤY ÔNG PHAN VĂN THỌ (Ở RỂ)",
                             "gender": "female",
                             "depth": 6,
                             "children": []
@@ -149,7 +173,7 @@
                         "depth": 5,
                         "children": [
                           {
-                            "name": "ÔNG NGUYỄN VĂN ĐỚI",
+                            "name": "ÔNG NGUYỄN VĂN ĐỚI - BÀ ĐỚI (Ở CAO BẰNG)",
                             "gender": "male",
                             "depth": 6,
                             "children": []
@@ -162,13 +186,13 @@
                         "depth": 5,
                         "children": [
                           {
-                            "name": "ÔNG NGUYỄN VĂN LẠI",
+                            "name": "ÔNG NGUYỄN VĂN LẠI (Ở HÀ NỘI)",
                             "gender": "male",
                             "depth": 6,
                             "children": []
                           },
                           {
-                            "name": "ÔNG NGUYỄN VĂN GAI",
+                            "name": "ÔNG NGUYỄN VĂN GAI (Ở HÀ NỘI)",
                             "gender": "male",
                             "depth": 6,
                             "children": []
@@ -723,18 +747,18 @@
                                     ]
                                   },
                                   {
-                                    "name": "ÔNG ĐOÀN NAM SƠN NS 1988 - BÀ TRẦN THỊ CHUYÊN NS 1990",
+                                    "name": "ÔNG ĐOÀN NAM SƠN NS 1988 - BÀ TRẦN THỊ CHIÊN NS 1990",
                                     "gender": "male",
                                     "depth": 8,
                                     "children": [
                                       {
-                                        "name": "ÔNG ĐOÀN PHÚC NGUYÊN NS",
+                                        "name": "ÔNG ĐOÀN PHÚC NGUYÊN NS 2016",
                                         "gender": "male",
                                         "depth": 9,
                                         "children": []
                                       },
                                       {
-                                        "name": "BÀ ĐOÀN TRÚC LINH NS",
+                                        "name": "BÀ ĐOÀN TRÚC LINH NS 2020",
                                         "gender": "female",
                                         "depth": 9,
                                         "children": []
@@ -742,7 +766,7 @@
                                     ]
                                   },
                                   {
-                                    "name": "BÀ ĐOÀN THỊ THƯƠNG THƯƠNG NS 1995 LẤY ÔNG PHẠM VĂN ĐẠT",
+                                    "name": "BÀ ĐOÀN THỊ THƯƠNG THƯƠNG NS 1995 LẤY ÔNG PHẠM ĐẮC ĐẠT",
                                     "gender": "female",
                                     "depth": 8,
                                     "children": []
@@ -807,13 +831,13 @@
                             "children": []
                           },
                           {
-                            "name": "ÔNG ĐOÀN VĂN KHÂN CB1 NM 15/5(L SỸ)",
+                            "name": "ÔNG ĐOÀN VĂN KHÂN CB1 NM 15/5(L.SỸ)",
                             "gender": "male",
                             "depth": 6,
                             "children": []
                           },
                           {
-                            "name": "ÔNG ĐOÀN VĂN KHIÊN CB2 NM (L SỸ)",
+                            "name": "ÔNG ĐOÀN VĂN KHIÊN CB2 NM (L.SỸ)",
                             "gender": "male",
                             "depth": 6,
                             "children": []
@@ -921,7 +945,7 @@
                         "depth": 5,
                         "children": [
                           {
-                            "name": "Ô ĐOÀN HỮU ÁI NS 1939 NM 14/1/2017 - BÀ NGÔ THỊ LẸO NS 1942",
+                            "name": "ÔNG ĐOÀN HỮU ÁI NS 1939 NM 14/1/2017 - BÀ NGÔ THỊ LẸO NS 1942",
                             "gender": "male",
                             "depth": 6,
                             "children": [
@@ -958,7 +982,7 @@
                                 ]
                               },
                               {
-                                "name": "ÔNG ĐOÀN VĂN NGỰ 1965 - BÀ ĐỖ THỊ TUYẾN",
+                                "name": "ÔNG ĐOÀN VĂN NGỰ 1965 - BÀ ĐỖ THỊ TUYẾN 1967",
                                 "gender": "male",
                                 "depth": 7,
                                 "children": [
@@ -1062,14 +1086,8 @@
                             ]
                           },
                           {
-                            "name": "ÔNG ĐOÀN GIANG MỸ NS 1942 - BÀ NGUYỄN THỊ CHIẾN NS 1953 NM 1/12/2025",
+                            "name": "ÔNG ĐOÀN GIANG MỸ NS 1942 - BÀ NGUYỄN THỊ CHIẾN NS 1953 NM 1/12/2025 NAY Ở THÁI NGUYÊN",
                             "gender": "male",
-                            "depth": 6,
-                            "children": []
-                          },
-                          {
-                            "name": "BÀ ĐOÀN THỊ TRÂM NS LẤY ÔNG ĐỨC Ở GIAO THỦY",
-                            "gender": "female",
                             "depth": 6,
                             "children": [
                               {
@@ -1104,7 +1122,7 @@
                                 ]
                               },
                               {
-                                "name": "BÀ ĐOÀN THỊ THÙY (CHẾT SỚM) NM",
+                                "name": "BÀ ĐOÀN THỊ THÙY (CHẾT SỚM) NM 2005",
                                 "gender": "female",
                                 "depth": 7,
                                 "children": []
@@ -1130,7 +1148,13 @@
                             "children": []
                           },
                           {
-                            "name": "BÀ ĐOÀN THỊ KHOANH NS 1952 LẤY ÔNG HOÀNG VĂN THẮNG Ở CÙNG LÀNG",
+                            "name": "BÀ ĐOÀN THỊ KHOANH NS 1950 LẤY ÔNG HOÀNG VĂN THẮNG Ở CÙNG LÀNG",
+                            "gender": "female",
+                            "depth": 6,
+                            "children": []
+                          },
+                          {
+                            "name": "BÀ ĐOÀN THỊ KHUYNH NS 1953 LẤY ÔNG ĐỨC Ở GIAO THỦY NAY Ở T.LÂM ĐỒNG",
                             "gender": "female",
                             "depth": 6,
                             "children": []
@@ -1142,13 +1166,13 @@
                             "children": []
                           },
                           {
-                            "name": "ÔNG ĐOÀN VĂN MỴ MN 11/9 (CHẾT SỚM)",
+                            "name": "ÔNG ĐOÀN VĂN MỴ NS 1954 MN 11/9 (CHẾT SỚM)",
                             "gender": "male",
                             "depth": 6,
                             "children": []
                           },
                           {
-                            "name": "ÔNG ĐOÀN THỊ VANH NS LẤY ÔNG NGUYỄN ĐỨC UẤN Ở CÙNG LÀNG",
+                            "name": "BÀ ĐOÀN THỊ VANH NS 1960 LẤY ÔNG NGUYỄN ĐỨC UẤN Ở CÙNG LÀNG",
                             "gender": "female",
                             "depth": 6,
                             "children": []
@@ -1177,7 +1201,7 @@
                 "depth": 3,
                 "children": [
                   {
-                    "name": "BÀ ĐOÀN THỊ LẤY LÀM 2 ÔNG THỔ",
+                    "name": "BÀ LẤY LÀM 2 ÔNG THỔ",
                     "gender": "female",
                     "depth": 4,
                     "children": []
@@ -1208,6 +1232,12 @@
                 "depth": 3,
                 "children": [
                   {
+                    "name": "BÀ LẤY ÔNG PHÓ CỪ",
+                    "gender": "female",
+                    "depth": 4,
+                    "children": []
+                  },
+                  {
                     "name": "ÔNG ĐOÀN VĂN TRÂN NM 25/8 - BÀ NGUYỄN THỊ VỈ NM 17/6",
                     "gender": "male",
                     "depth": 4,
@@ -1224,6 +1254,12 @@
                         "depth": 5,
                         "children": [
                           {
+                            "name": "BÀ ĐOÀN THỊ TƠ CB2 NS 12/10/1945 (CHẾT LỨC 2T)",
+                            "gender": "female",
+                            "depth": 6,
+                            "children": []
+                          },
+                          {
                             "name": "BÀ ĐOÀN THỊ MUỘN CB2 NS 1947 (KO CHỒNG)",
                             "gender": "female",
                             "depth": 6,
@@ -1235,18 +1271,24 @@
                             "depth": 6,
                             "children": [
                               {
-                                "name": "BÀ ĐOÀN THỊ HẢI NS 1988 LẤY ÔNG XƯỞNG Ở HƯNG HÀ",
-                                "gender": "female",
-                                "depth": 7,
-                                "children": []
-                              },
-                              {
                                 "name": "ÔNG ĐOÀN THANH TÙNG (DƯƠNG) NS 1983 - BÀ1 ĐỖ THỊ NHƯ QUỲNH NS 1986, BÀ2 BÙI THỊ THƯƠNG NS 1989",
                                 "gender": "male",
                                 "depth": 7,
                                 "children": []
+                              },
+                              {
+                                "name": "BÀ ĐOÀN THỊ HẢI NS 1988 LẤY ÔNG NGUYỄN VĂN XƯỞNG Ở HƯNG HÀ",
+                                "gender": "female",
+                                "depth": 7,
+                                "children": []
                               }
                             ]
+                          },
+                          {
+                            "name": "BÀ ĐOÀN THỊ HƯỚNG CB3 NS 1948 NM 18/2/1996 (KO CHỒNG)",
+                            "gender": "female",
+                            "depth": 6,
+                            "children": []
                           },
                           {
                             "name": "ÔNG ĐOÀN VĂN MIÊN CB3 NS 1952 NM 26/8/2025 - BÀ PHẠM THỊ NHUNG NS 1953",
@@ -1290,7 +1332,13 @@
                                     "children": []
                                   },
                                   {
-                                    "name": "BÀ ĐOÀN AN NHI NS 2000",
+                                    "name": "ÔNG ĐOÀN VĂN ĐỎ HIỆU PHÚC DUYÊN (CHẾT SỚM)",
+                                    "gender": "male",
+                                    "depth": 8,
+                                    "children": []
+                                  },
+                                  {
+                                    "name": "BÀ ĐOÀN AN NHI NS 2020",
                                     "gender": "female",
                                     "depth": 8,
                                     "children": []
@@ -1306,7 +1354,7 @@
                 ]
               },
               {
-                "name": "4.ÔNG ĐOÀN VĂN THỤY CB2 - BÀ NGUYỄN THỊ THIỆM",
+                "name": "4.ÔNG ĐOÀN VĂN THỤY CB2 NM 26/7 - BÀ NGUYỄN THỊ THIỆM NM 26/1",
                 "gender": "male",
                 "depth": 3,
                 "children": [
@@ -1364,7 +1412,13 @@
                             "depth": 6,
                             "children": [
                               {
-                                "name": "BÀ ĐOÀN THỊ HOA 1950 LẤY ÔNG KIU CÙNG LÀNG",
+                                "name": "BÀ ĐOÀN THỊ HOA 1950 LẤY ÔNG HOÀNG VĂN KIU Ở CÙNG LÀNG",
+                                "gender": "female",
+                                "depth": 7,
+                                "children": []
+                              },
+                              {
+                                "name": "BÀ ĐOÀN THỊ NỞ (4 TUỔI CHẾT)",
                                 "gender": "female",
                                 "depth": 7,
                                 "children": []
@@ -1464,12 +1518,12 @@
                                 ]
                               },
                               {
-                                "name": "ÔNG ĐOÀN VĂN DIỆN 1974 MN 2014 - BÀ NGUYỄN THỊ HUỆ NS 1976",
+                                "name": "ÔNG ĐOÀN VĂN DIỆN 1974 MN 2014 - BÀ1 NGUYỄN THỊ HƯỜNG (LY HÔN 1997), BÀ2 NGUYỄN THỊ HUỆ NS 1976",
                                 "gender": "male",
                                 "depth": 7,
                                 "children": [
                                   {
-                                    "name": "ÔNG ĐOÀN QUỐC CHUNG NS 2000 - BÀ NGUYỄN THỊ THÙY LINH NS 1999 Ở HN",
+                                    "name": "ÔNG ĐOÀN QUỐC CHUNG CB1 NS 2000 - BÀ NGUYỄN THỊ THÙY LINH NS 1999 Ở HN",
                                     "gender": "male",
                                     "depth": 8,
                                     "children": [
@@ -1482,7 +1536,7 @@
                                     ]
                                   },
                                   {
-                                    "name": "ÔNG ĐOÀN MINH DŨNG NS 2005",
+                                    "name": "ÔNG ĐOÀN MINH DŨNG CB2 NS 2005",
                                     "gender": "male",
                                     "depth": 8,
                                     "children": []
@@ -1806,7 +1860,7 @@
                                 "depth": 7,
                                 "children": [
                                   {
-                                    "name": "BÀ ĐOÀN THỊ NHUNG NS 1995 LẤY ÔNG Ở THÁI THỤY",
+                                    "name": "BÀ ĐOÀN THỊ NHUNG NS 1995 LẤY ÔNG Ở NGUYỄN VĂN THUÂN Ở THÁI THỤY",
                                     "gender": "female",
                                     "depth": 8,
                                     "children": []
@@ -1906,7 +1960,7 @@
                         "children": []
                       },
                       {
-                        "name": "BÀ ĐOÀN THỊ BÀN NM LẤY ÔNG PHÁO BÊN LU ĐẺ BÀ TẤM",
+                        "name": "BÀ ĐOÀN THỊ TRÂN NM LẤY ÔNG PHÁO BÊN LU ĐẺ BÀ TẤM",
                         "gender": "female",
                         "depth": 5,
                         "children": []
@@ -2443,7 +2497,7 @@
                             ]
                           },
                           {
-                            "name": "BÀ ĐOÀN THỊ NGOÃN NS 1960 LẤY ÔNG NGUYỄN MINH PHỐ T HỘI",
+                            "name": "BÀ ĐOÀN THỊ NGOÃN NS 1960 LẤY ÔNG NGUYỄN MINH PHỐ T.HỘI",
                             "gender": "female",
                             "depth": 6,
                             "children": []
@@ -2631,7 +2685,7 @@
                     ]
                   },
                   {
-                    "name": "ÔNG ĐOÀN VĂN HUÂN - BÀ ĐỖ THỊ CHỢ / NGỌ THỊ NHỚN (CHỢ)",
+                    "name": "ÔNG ĐOÀN VĂN HUÂN - BÀ ĐỖ THỊ CHỢ",
                     "gender": "male",
                     "depth": 4,
                     "children": [
@@ -2965,29 +3019,29 @@
                     ]
                   },
                   {
-                    "name": "ÔNG ĐOÀN VĂN HỘI (KHÔNG CON)",
+                    "name": "ÔNG ĐOÀN VĂN HỘI NM 20/10 (KHÔNG CON)",
                     "gender": "male",
                     "depth": 4,
                     "children": []
                   },
                   {
-                    "name": "ÔNG ĐOÀN VĂN BẢO - BÀ1 BÀ NGUYỄN THỊ LEN, BÀ2 BÀ NGUYỄN THỊ PHẼO",
+                    "name": "ÔNG ĐOÀN VĂN BẢO NM 20/4 - BÀ1 BÀ NGUYỄN THỊ LEN NM 5/10, BÀ2 BÀ NGUYỄN THỊ PHẼO NM 17/5",
                     "gender": "male",
                     "depth": 4,
                     "children": [
                       {
-                        "name": "ÔNG ĐOÀN VĂN HỰU CB2 (KHÔNG CON)",
+                        "name": "ÔNG ĐOÀN VĂN HỰU CB2 NM 24/5 (KHÔNG CON)",
                         "gender": "male",
                         "depth": 5,
                         "children": []
                       },
                       {
-                        "name": "ÔNG ĐOÀN VĂN TÁ CB2 - BÀ NGUYỄN THỊ GÁI NS 1941",
+                        "name": "ÔNG ĐOÀN VĂN TÁ CB2 NM 22/2- BÀ NGUYỄN THỊ GÁI NS 1941",
                         "gender": "male",
                         "depth": 5,
                         "children": [
                           {
-                            "name": "ÔNG ĐOÀN VĂN HUYNH - BÀ LÊ THỊ HƯƠNG NS 1962",
+                            "name": "ÔNG ĐOÀN VĂN HUYNH NM 9/1- BÀ LÊ THỊ HƯƠNG NS 1962",
                             "gender": "male",
                             "depth": 6,
                             "children": [
@@ -3206,7 +3260,7 @@
                     ]
                   },
                   {
-                    "name": "ÔNG ĐOÀN VĂN TRỢ (K VỢ) NM",
+                    "name": "ÔNG ĐOÀN VĂN TRỢ (K.VỢ) NM",
                     "gender": "male",
                     "depth": 4,
                     "children": []
@@ -3226,7 +3280,7 @@
                 ]
               },
               {
-                "name": "BÀ ĐOÀN THỊ RỸ (BÀ CÔ TỔ) CB3 PHÂN MỘ Ở SỐNG TRÂU NM 15.7",
+                "name": "BÀ ĐOÀN THỊ RỸ (BÀ CÔ TỔ) CB3 NM 15.7 PHÂN MỘ Ở THÀI LAI, CỔ NGỰA THUỘC CÁNH ĐỒNG DẼM",
                 "gender": "female",
                 "depth": 3,
                 "children": []
@@ -3234,7 +3288,7 @@
             ]
           },
           {
-            "name": "II. CỤ ÔNG ĐOÀN VĂN QUYẾT NM - BÀ NGUYỄN THỊ QUYẾT PHẦN MỘ AN TÁNG TẠI ĐỒNG NHỘI (NĂM TRONG ĐẤT NHÀ ÔNG DƯỠNG THÔN THỌ LỘC  Ô DẪN",
+            "name": "II. CỤ ÔNG ĐOÀN VĂN QUYẾT NM PHẦN MỘ AN TÁNG TẠI ĐỒNG NHỘI (NĂM TRONG KHU ĐẤT NHÀ ÔNG DƯỠNG THÔN THỌ LỘC - CỤ BÀ NGUYỄN THỊ QUYẾT Ô DẪN",
             "gender": "male",
             "depth": 2,
             "children": [
@@ -3712,8 +3766,8 @@
                             "depth": 6,
                             "children": [
                               {
-                                "name": "ÔNG ĐOÀN VĂN CHUYÊN NS ĐI TU ĐẠO CÔNG GIÁO",
-                                "gender": "male",
+                                "name": "BÀ ĐOÀN THỊ CHUYÊN NS ĐI TU ĐẠO CÔNG GIÁO",
+                                "gender": "female",
                                 "depth": 7,
                                 "children": []
                               },
@@ -3940,7 +3994,7 @@
             ]
           },
           {
-            "name": "III. CỤ ÔNG ĐOÀN VĂN HUẤN (CON NUÔI) PHẦN MỘ AN TÁNG TẠI KHU SỐC - GỒ QUAN VIÊN THÔN THỌ LỘC - BÀ HUẤN",
+            "name": "III. CỤ ÔNG ĐOÀN VĂN HUẤN (CON NUÔI) PHẦN MỘ AN TÁNG TẠI KHU SỐC - GỒ QUAN VIÊN LÀNG THỌ LỘC - CỤ BÀ HUẤN",
             "gender": "male",
             "depth": 2,
             "children": [
@@ -4073,6 +4127,12 @@
                                 ]
                               },
                               {
+                                "name": "BÀ ĐOÀN THỊ SI NS 1958 LẤY ÔNG NGUYỄN VĂN QUY CÙNG LÀNG",
+                                "gender": "female",
+                                "depth": 7,
+                                "children": []
+                              },
+                              {
                                 "name": "ÔNG ĐOÀN VĂN ĐOÀI NS 1959 - BÀ PHAN THỊ LẰM NS 1960",
                                 "gender": "male",
                                 "depth": 7,
@@ -4124,6 +4184,12 @@
                                 ]
                               },
                               {
+                                "name": "BÀ ĐOÀN THỊ HOA NS 1960 LẤY ÔNG TRẦN ĐÌNH YÊN Ở NGUYỆT LÃNG",
+                                "gender": "female",
+                                "depth": 7,
+                                "children": []
+                              },
+                              {
                                 "name": "ÔNG ĐOÀN VĂN HỞI NS 1970 - BÀ NGUYỄN THỊ NGẦN NS 1973",
                                 "gender": "male",
                                 "depth": 7,
@@ -4134,12 +4200,6 @@
                                     "depth": 8,
                                     "children": [
                                       {
-                                        "name": "BÀ ĐOÀN THỊ THANH HÀ NS 2005",
-                                        "gender": "female",
-                                        "depth": 9,
-                                        "children": []
-                                      },
-                                      {
                                         "name": "BÀ ĐOÀN KHÁNH LINH NS 2013",
                                         "gender": "female",
                                         "depth": 9,
@@ -4148,6 +4208,12 @@
                                       {
                                         "name": "ÔNG ĐOÀN THẾ TÀI NS 2015",
                                         "gender": "male",
+                                        "depth": 9,
+                                        "children": []
+                                      },
+                                      {
+                                        "name": "BÀ ĐOÀN THỊ THANH HÀ NS 2005",
+                                        "gender": "female",
                                         "depth": 9,
                                         "children": []
                                       }
@@ -4400,6 +4466,36 @@
             ]
           }
         ]
+      },
+      {
+        "name": "CỤ ÔNG ĐOÀN VĂN HẬU",
+        "gender": "male",
+        "depth": 1,
+        "children": []
+      },
+      {
+        "name": "CỤ ÔNG ĐOÀN VĂN XOANG - CỤ BÀ1 XOANG, CỤ BÀ2 PHẠM NHẤT LƯƠNG",
+        "gender": "male",
+        "depth": 1,
+        "children": []
+      },
+      {
+        "name": "CỤ ÔNG ĐOÀN NHẤT HÀNG HIỆU TỪ TÍNH",
+        "gender": "male",
+        "depth": 1,
+        "children": []
+      },
+      {
+        "name": "CỤ ÔNG ĐOÀN VĂN TRÍ",
+        "gender": "male",
+        "depth": 1,
+        "children": []
+      },
+      {
+        "name": "BÀ TỔ CÔ ĐOÀN THỊ HÀNG NHẤT HÚY KÍNH HIỆU THẤT NHU",
+        "gender": "female",
+        "depth": 1,
+        "children": []
       }
     ]
   }

@@ -572,6 +572,24 @@ body {
 .node.d3, .node.d4, .node.d5, .node.d6, .node.d7, .node.d8, .node.d9 { font-size: 12px; padding: 2px; }
 .node.d10 { font-size: 10px; padding: 2px; }
 
+/* Đời 4+ (d3-d10): giảm font-weight (600 → 300) để nét chữ mỏng, thoáng hơn,
+   ĐỌC CẢM GIÁC TO/RÕ HƠN dù giữ nguyên cỡ chữ px.
+   QUAN TRỌNG: Arial (font mặc định của trang) KHÔNG có mặt chữ Light thật —
+   đã đo thực nghiệm (/tmp/check_weight_render.py): weight 300 trên Arial
+   render RA Y HỆT weight 400 (cùng scrollWidth, browser fallback do thiếu
+   face). Đổi sang 'Segoe UI' (font hệ thống Windows, có sẵn, không cần tải
+   ngoài) — font này CÓ mặt Light thật, weight 300/400/700 cho 3 độ rộng
+   khác nhau rõ rệt khi đo. Arial vẫn giữ làm fallback nếu máy không có
+   Segoe UI (Linux/macOS không có sẵn font này).
+   Đã đo lại wrap-height với tổ hợp family+weight+size này
+   (scripts/measure_d4_weight_size_tradeoff.py logic áp dụng thủ công):
+   AN TOÀN, không tràn thêm ô nào so với trước. */
+.node.d3 .nm, .node.d4 .nm, .node.d5 .nm, .node.d6 .nm,
+.node.d7 .nm, .node.d8 .nm, .node.d9 .nm, .node.d10 .nm {
+    font-family: 'Segoe UI', Arial, 'Helvetica Neue', Helvetica, sans-serif;
+    font-weight: 300;
+}
+
 /* ===== TREE LAYOUT WITH SVG EDGES ===== */
 .tree.svg-edges-active {
     position: relative;
@@ -1065,6 +1083,14 @@ body.print-size-config-active .node:not(.d0):not(.d1):not(.d2) {
 
 <!-- Single ESM entry: imports print/layout/export/pan transitively (+ tree-export side effects for window.*) -->
 <script type="module" src="./utils/tree-bootstrap-v2.js"></script>
+<script type="module" src="./utils/phuong-chim-decor.js"></script>
+<script type="module" src="./utils/nen-vien-decor.js"></script>
+<script type="module" src="./utils/thu-phap-decor.js"></script>
+<script type="module" src="./utils/ghi-chu-decor.js"></script>
+<script type="module" src="./utils/cuon-tieu-de-decor.js"></script>
+<script type="module" src="./utils/hac-rua-decor.js"></script>
+<script type="module" src="./utils/banner-tieu-de-decor.js"></script>
+<script type="module" src="./utils/lam-ro-than-cay.js"></script>
 
 </body>
 </html>

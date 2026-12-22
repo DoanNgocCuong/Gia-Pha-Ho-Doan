@@ -308,7 +308,13 @@ function computeAbsoluteLayout(model, focusDepth, layoutConfig, nodeWidthsMap) {
             : cfg.spacing.between_generations_gap_cm;
         const vg0 = gap_landscape_cm * cmPx;
         const vg1 = gap_landscape_cm * cmPx;
-        const vg2 = gap_landscape_cm * cmPx;
+        // Gap Đời3→Đời4 (d2→d3): dùng VG chuẩn (spacing.between_generations_gap_cm,
+        // hiện 8.50cm) thay vì gap_landscape_cm (5.00cm) — theo yêu cầu người dùng vì
+        // gap này trước đó chỉ bằng 59% (5.00/8.50) so với các gap Đời4→5 trở đi, gây
+        // cảm giác khít hơn hẳn. Đồng bộ vg2 = VG để cây giãn cách đều từ Đời3→4 trở đi;
+        // chỉ Đời1→2 (vg0) và Đời2→3 (vg1) — 2 gap nối giữa các ô landscape — còn giữ
+        // gap nén gap_landscape_cm (5.00cm).
+        const vg2 = VG;
 
         if (d === 0) return 0;
         if (d === 1) return h0 + vg0;

@@ -109,7 +109,7 @@ const FONT_FLOOR_WHEN_OVERFLOW = 1.5;
  * bên dưới (không cần sửa cơ chế đó, nó vốn đã tổng quát theo ngưỡng tràn
  * thực tế, không phụ thuộc số từ cứng).
  */
-const D4_UNIFORM_FONT_PX = 12;
+const D4_UNIFORM_FONT_PX = 20;
 
 /**
  * Cỡ chữ ĐỒNG NHẤT cho Đời 1-3 (depth 0-2).

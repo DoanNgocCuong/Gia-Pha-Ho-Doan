@@ -25,6 +25,7 @@
 
 import { treeState } from './tree-state-v2.js';
 import { giaPhaLog } from './print-config-v2.js';
+import { placeRongPhuongDecor } from './rong-phuong-decor.js';
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
@@ -369,6 +370,7 @@ function drawTreeEdges() {
         });
     });
 
+    placeRongPhuongDecor(strat);
 }
 
 /**
